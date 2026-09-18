@@ -1,28 +1,57 @@
-﻿int totalBelanja = 0;
-
-Console.Write("Mau Memasukkan Berapa Barang? ");
-int jumlahbarang = Convert.ToInt32(Console.ReadLine());
-
-for ( int i = 1 ; i <= jumlahbarang ; i++)
+﻿void Sapa()
 {
-    Console.WriteLine("");
-    Console.WriteLine("Barang ke " + i);
-    
-    Console.Write("Masukkan Nama Barang: ");
-    string namabarang  = Console.ReadLine();
-
-    Console.Write("Masukkan Harga Barang: ");
-    int hargabarang = Convert.ToInt32(Console.ReadLine());
-
-    Console.Write("Masukkan jumlah Barang: ");
-    int jumlahbelibarang = Convert.ToInt32(Console.ReadLine());
-
-    int totalharga = hargabarang * jumlahbelibarang;
-    totalBelanja = totalBelanja + totalharga;
-
-    Console.WriteLine("Total" + namabarang + ":" + totalharga);
+    Console.WriteLine("Halo, selamat belajar C#!");
 }
 
-Console.WriteLine("");
-Console.WriteLine("====== TOTAL BELANJA ======");
-Console.WriteLine("Total harga: " + totalBelanja);
+Sapa();
+Sapa();
+Sapa();
+Sapa();
+
+Console.WriteLine("===============================================");
+
+Console.Write("Masukkan Nama Barang: ");
+string namabarang = Console.ReadLine();
+
+Console.Write("Masukkan Harga Barang: ");
+int hargabarang = Convert.ToInt32(Console.ReadLine());
+
+Console.Write("Masukkan Jumlah Barang: ");
+int jumlahbarang = Convert.ToInt32(Console.ReadLine());
+
+bool hargavalid(int harga)
+{
+    return harga > 0;
+}
+
+bool jumlahbarangvalid(int harga)
+{
+   return harga > 0;
+}
+
+int hitungtotal(int a, int b)
+{
+    return a * b;
+}
+
+void tampilkanstruk(string nama, int harga, int jumlah, int total)
+{
+    Console.Write("");
+    Console.WriteLine("======= STUK BELANJA =======");
+    Console.WriteLine("Nama Barang: " + nama);
+    Console.WriteLine("Harga Barang: " + harga);
+    Console.WriteLine("Jumlah beli: " + jumlah);
+    Console.WriteLine("Total Harga: " + total);
+}
+
+if(hargavalid(hargabarang) && jumlahbarangvalid(jumlahbarang))
+{
+    int totalharga = hitungtotal(hargabarang, jumlahbarang);
+    tampilkanstruk(namabarang, hargabarang, jumlahbarang, totalharga);
+
+} else
+{
+    Console.WriteLine("harga dan jumlah beli harus lebih dari 0");
+}
+
+Console.WriteLine("===============================================");
