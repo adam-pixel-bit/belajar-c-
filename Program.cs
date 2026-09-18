@@ -1,29 +1,28 @@
-﻿Console.Write("Masukkan Nama Barang: ");
-string nama_barang = Console.ReadLine();
+﻿int totalBelanja = 0;
 
-Console.Write("Masukkan Harga Barang: ");
-int harga_barang = Convert.ToInt32(Console.ReadLine());
+Console.Write("Mau Memasukkan Berapa Barang? ");
+int jumlahbarang = Convert.ToInt32(Console.ReadLine());
 
-Console.Write("Masukkan jumlah Produk: ");
-int jumlah_beli = Convert.ToInt32(Console.ReadLine());
+for ( int i = 1 ; i <= jumlahbarang ; i++)
+{
+    Console.WriteLine("");
+    Console.WriteLine("Barang ke " + i);
+    
+    Console.Write("Masukkan Nama Barang: ");
+    string namabarang  = Console.ReadLine();
 
-int total_harga = harga_barang * jumlah_beli;
+    Console.Write("Masukkan Harga Barang: ");
+    int hargabarang = Convert.ToInt32(Console.ReadLine());
+
+    Console.Write("Masukkan jumlah Barang: ");
+    int jumlahbelibarang = Convert.ToInt32(Console.ReadLine());
+
+    int totalharga = hargabarang * jumlahbelibarang;
+    totalBelanja = totalBelanja + totalharga;
+
+    Console.WriteLine("Total" + namabarang + ":" + totalharga);
+}
 
 Console.WriteLine("");
-Console.WriteLine("===== STRUK BELANJA =====");
-Console.WriteLine("Nama Barang: " + nama_barang);
-Console.WriteLine("Harga Barang: " + harga_barang);
-Console.WriteLine("Jumlah Beli: " + jumlah_beli);
-Console.WriteLine("Total Harga: " + total_harga);
-
-
-
-Console.Write("Masukkan Panjang: ");
-int panjang = Convert.ToInt32(Console.ReadLine());
-
-Console.Write("Masukkan Lebar: ");
-int lebar = Convert.ToInt32(Console.ReadLine());
-
-int hasil = panjang * lebar; 
-
-Console.Write("Luas persegi panjang adalah: "  + hasil);
+Console.WriteLine("====== TOTAL BELANJA ======");
+Console.WriteLine("Total harga: " + totalBelanja);
