@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/user/BelajarCSharp/BelajarCSharp.csproj": {}
+    "/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/BelajarCSharp.csproj": {}
   },
   "projects": {
-    "/Users/user/BelajarCSharp/BelajarCSharp.csproj": {
+    "/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/BelajarCSharp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/user/BelajarCSharp/BelajarCSharp.csproj",
+        "projectUniqueName": "/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/BelajarCSharp.csproj",
         "projectName": "BelajarCSharp",
-        "projectPath": "/Users/user/BelajarCSharp/BelajarCSharp.csproj",
+        "projectPath": "/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/BelajarCSharp.csproj",
         "packagesPath": "/Users/user/.nuget/packages/",
-        "outputPath": "/Users/user/BelajarCSharp/obj/",
+        "outputPath": "/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/user/.nuget/NuGet/NuGet.Config"

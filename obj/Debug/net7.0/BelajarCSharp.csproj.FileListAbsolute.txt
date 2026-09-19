@@ -13,3 +13,18 @@
 /Users/user/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.pdb
 /Users/user/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.genruntimeconfig.cache
 /Users/user/BelajarCSharp/obj/Debug/net7.0/ref/BelajarCSharp.dll
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/bin/Debug/net7.0/BelajarCSharp
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/bin/Debug/net7.0/BelajarCSharp.deps.json
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/bin/Debug/net7.0/BelajarCSharp.runtimeconfig.json
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/bin/Debug/net7.0/BelajarCSharp.dll
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/bin/Debug/net7.0/BelajarCSharp.pdb
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.csproj.AssemblyReference.cache
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.AssemblyInfoInputs.cache
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.AssemblyInfo.cs
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.csproj.CoreCompileInputs.cache
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.dll
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/refint/BelajarCSharp.dll
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.pdb
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/BelajarCSharp.genruntimeconfig.cache
+/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/obj/Debug/net7.0/ref/BelajarCSharp.dll
