@@ -34,7 +34,18 @@ int hitungtotal(int a, int b)
     return a * b;
 }
 
-void tampilkanstruk(string nama, int harga, int jumlah, int total)
+int HitungDiskon(int nilai)
+{
+    if(nilai >= 50000)
+    {
+        return nilai * 10 / 100;
+    } else
+    {
+        return 0;
+    }
+}
+
+void tampilkanstruk(string nama, int harga, int jumlah, int total, int diskon, int bayar)
 {
     Console.Write("");
     Console.WriteLine("======= STUK BELANJA =======");
@@ -42,12 +53,16 @@ void tampilkanstruk(string nama, int harga, int jumlah, int total)
     Console.WriteLine("Harga Barang: " + harga);
     Console.WriteLine("Jumlah beli: " + jumlah);
     Console.WriteLine("Total Harga: " + total);
+    Console.WriteLine("Total Diskon: " + diskon);
+    Console.WriteLine("Total Bayar: " + bayar);
 }
 
 if(hargavalid(hargabarang) && jumlahbarangvalid(jumlahbarang))
 {
     int totalharga = hitungtotal(hargabarang, jumlahbarang);
-    tampilkanstruk(namabarang, hargabarang, jumlahbarang, totalharga);
+    int diskon = HitungDiskon(totalharga);
+    int totalbayar = totalharga - diskon;
+    tampilkanstruk(namabarang, hargabarang, jumlahbarang, totalharga, diskon, totalbayar);
 
 } else
 {
