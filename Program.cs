@@ -14,6 +14,9 @@ for (int i = 1 ; i <= jumlahbarang; i++)
     Console.Write("Masukkan Nama barang: ");
     string nama = Console.ReadLine() ?? "";
 
+    Console.Write("Masukkan Kategori barang: ");
+    string Kategori = Console.ReadLine() ?? "";
+
     Console.Write("Masukkan Harga barang: ");
     int harga = Convert.ToInt32(Console.ReadLine());
 
@@ -23,6 +26,7 @@ for (int i = 1 ; i <= jumlahbarang; i++)
     Barang barangBaru = new Barang();
     barangBaru.Kode = kode;
     barangBaru.Nama = nama;
+    barangBaru.Kategori = Kategori;
     barangBaru.Harga = harga;
     barangBaru.Stock = stock;
 
@@ -39,6 +43,7 @@ foreach (Barang barang in daftarbarang)
 {
     Console.WriteLine("Kode: " + barang.Kode);
     Console.WriteLine("Nama: " + barang.Nama);
+    Console.WriteLine("Nama: " + barang.Kategori);
     Console.WriteLine("Harga: " + barang.Harga);
     Console.WriteLine("Stock: " + barang.Stock);
     Console.WriteLine("==========================");
@@ -47,6 +52,7 @@ class Barang
 {
     public string Kode {get; set;} = "";
     public string Nama {get; set;} = "";
+    public string Kategori {get; set;} = "";
     public int Harga{get; set;}
     public int Stock{get; set;}
 }
