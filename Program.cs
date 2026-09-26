@@ -1,73 +1,77 @@
 ﻿List<Barang> daftarbarang = new List<Barang>();
 
-bool programBerjalan = true;
+bool programberlajan = true ;
 
-while (programBerjalan)
+while (programberlajan)
 {
     Console.WriteLine();
     Console.WriteLine("===== MENU DAFTAR BARANG =====");
-    Console.WriteLine("1. Tambah barang");
-    Console.WriteLine("2. Lihat daftar barang");
-    Console.WriteLine("3. Cari barang");
-    Console.WriteLine("4. Edit barang");
-    Console.WriteLine("0. Keluar");
+    Console.WriteLine("1. Tambah Barang ");
+    Console.WriteLine("2. Lihat daftar Barang ");
+    Console.WriteLine("3. Cari Barang ");
+    Console.WriteLine("4. Edit Barang ");
+    Console.WriteLine("0. Keluar ");
 
-    Console.Write("Pilih menu: ");
-    string pilihan = Console.ReadLine() ?? "";
+    Console.WriteLine();
+    Console.Write("Pilih Menu: ");
+    string pilihan = Console.ReadLine();
 
-    switch (pilihan)
+    switch(pilihan)
     {
         case "1":
         TambahBarang(daftarbarang);
         break;
 
         case "2":
-        TampilkanDaftarBarang(daftarbarang);
+        TampilkanBarang(daftarbarang);
         break;
 
         case "3":
-        caribarang(daftarbarang);
+        cariproduk(daftarbarang);
         break;
 
         case "4":
         editbarang(daftarbarang);
         break;
-        
+
         case "0":
-        programBerjalan = false;
+        programberlajan = false;
+        Console.WriteLine();
         Console.WriteLine("Program selesai.");
         break;
 
-        default:
+        default: 
         Console.WriteLine("Menu tidak tersedia.");
         break;
     }
+
 }
 
-void editbarang(List<Barang> daftarBarang)
+void editbarang (List<Barang> daftarbarang)
 {
-    Console.WriteLine("");
-    Console.WriteLine("===== CARI BARANG =====");
+    Console.WriteLine();
+    Console.WriteLine("===== EDIT BARANG =====");
 
-    Console.Write("Masukkan kode barang yg ingin diedit:");
-    string carikode = Console.ReadLine() ?? "";
+    Console.Write("Masukkan kode barang yg ingin di edit: ");
+    string kodecari = Console.ReadLine() ?? "";
 
-    bool ditemukan = false;
+    bool ditemukan = false ;
 
-    foreach(Barang barang in daftarbarang)
+    foreach( Barang barang in daftarbarang)
     {
-        if(barang.Kode.ToLower() == carikode.ToLower())
-        {
-            Console.WriteLine("Data barang ditemukan:");
-            Console.WriteLine(barang.Kode + " | " + barang.Nama + " | " + barang.Harga + " | " + barang.Stock);
+        if(barang.Kode.ToLower() == kodecari.ToLower()){
+            Console.WriteLine("Data barang ditemukan.");
+            Console.WriteLine(
+                barang.Kode + " | " + barang.Nama + " | " + barang.Harga + " | " + barang.Stock
+            );
 
-            Console.Write("Masukkan nama barang baru:");
+            Console.Write("Masukkan nama barang baru: ");
             string namabaru = Console.ReadLine() ?? "";
 
-            Console.Write("Masukkan harga barang baru:");
+            Console.Write("Masukkan harga barang baru: ");
             int hargabaru = Convert.ToInt32(Console.ReadLine());
 
-            Console.Write("Masukkan stock barang baru:");
+            Console.Write("Masukkan stock barang baru: ");
             int stockbaru = Convert.ToInt32(Console.ReadLine());
 
             barang.Nama = namabaru;
@@ -81,14 +85,15 @@ void editbarang(List<Barang> daftarBarang)
         }
     }
 
-    if(ditemukan == false)
+    if (ditemukan == false)
     {
         Console.WriteLine("Kode barang tidak ditemukan.");
     }
 }
 
-void caribarang(List<Barang> daftarBarang){
-    Console.WriteLine("");
+void cariproduk(List<Barang> daftarBarang)
+{
+    Console.WriteLine();
     Console.WriteLine("===== CARI BARANG =====");
 
     Console.Write("Masukkan kode atau nama barang: ");
@@ -96,18 +101,15 @@ void caribarang(List<Barang> daftarBarang){
 
     bool ditemukan = false;
 
-    foreach( Barang barang in daftarBarang){
-        
+    foreach (Barang barang in daftarbarang)
+    {
         bool kodesesuai = barang.Kode.ToLower().Contains(katakunci.ToLower());
         bool namasesuai = barang.Nama.ToLower().Contains(katakunci.ToLower());
 
-        if(kodesesuai || namasesuai)
+        if( kodesesuai || namasesuai)
         {
             Console.WriteLine(
-                barang.Kode + " | " +
-                barang.Nama + " | " +
-                barang.Harga + " | " +
-                barang.Stock
+                barang.Kode + " | " + barang.Nama + " | " + barang.Harga + " | " + barang.Stock
             );
             ditemukan = true;
         }
@@ -115,7 +117,7 @@ void caribarang(List<Barang> daftarBarang){
 
     if(ditemukan == false)
     {
-        Console.WriteLine("barang tidak ditemukan.");
+        Console.WriteLine("Barang tidak ditemukan. ");
     }
 }
 
@@ -124,10 +126,10 @@ void TambahBarang(List<Barang> daftarBarang)
     Console.WriteLine();
     Console.WriteLine("===== TAMBAH BARANG =====");
 
-    Console.Write("Masukkan kode barang: ");
+    Console.Write("Masukkan kode barang:");
     string kode = Console.ReadLine() ?? "";
 
-    Console.Write("Masukkan nama barang: ");
+    Console.Write("Masukkan nama barang:");
     string nama = Console.ReadLine() ?? "";
 
     Console.Write("Masukkan harga barang: ");
@@ -144,19 +146,22 @@ void TambahBarang(List<Barang> daftarBarang)
     barang.Stock = stock;
 
     daftarbarang.Add(barang);
+
+    Console.WriteLine("Barang berhasil ditambahkan.");
 }
 
-void TampilkanDaftarBarang(List<Barang> daftarBarang)
+void TampilkanBarang(List<Barang> daftarbarang)
 {
     Console.WriteLine();
     Console.WriteLine("===== DAFTAR BARANG =====");
 
-    if ( daftarBarang.Count == 0)
+    if( daftarbarang.Count == 0)
     {
-        Console.WriteLine("Belum ada data barang.");
+        Console.WriteLine();
+        Console.WriteLine("Belum ada barang.");
     } else
     {
-        foreach(Barang barang in daftarBarang)
+        foreach( Barang barang in daftarbarang)
         {
             Console.WriteLine(
                 barang.Kode + " | " + barang.Nama + " | " + barang.Harga + " | " + barang.Stock
@@ -164,10 +169,11 @@ void TampilkanDaftarBarang(List<Barang> daftarBarang)
         }
     }
 }
+
 class Barang
 {
-    public string Kode {get; set;}= "";
-    public string Nama {get; set;}= "";
+    public string Kode {get; set;} = "";
+    public string Nama {get; set;} = "";
     public int Harga {get; set;}
     public int Stock {get; set;}
 }
