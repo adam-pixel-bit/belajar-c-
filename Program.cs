@@ -57,38 +57,35 @@ void hapusbarang(List<Barang> daftarbarang)
     Console.WriteLine();
     Console.WriteLine("===== HAPUS BARANG =====");
 
-    Console.Write("Masukkan kode barang yang ingin dihapus: ");
-    string kodecari = Console.ReadLine() ?? "";
-
+    Console.Write("Masukkan kode barang yg ingin dihapus: ");
+    string katakunci = Console.ReadLine() ?? "";
+    
     bool ditemukan = false;
 
     for(int i = 0; i < daftarbarang.Count; i++)
     {
-        if(daftarbarang[i].Kode.ToLower() == kodecari.ToLower())
+        if(daftarbarang[i].Kode.ToLower() == katakunci.ToLower())
         {
-            Console.WriteLine("Data yang akan dihapus: ");
-            Console.WriteLine(daftarbarang[i].Kode + " | " + daftarbarang[i].Nama + " | " + daftarbarang[i].Harga + " | " + daftarbarang[i].Stock);
-
             Console.Write("Yakin ingin menghapus? (y/n):");
             string konfirmasi = Console.ReadLine() ?? "";
 
             if(konfirmasi.ToLower() == "y")
             {
                 daftarbarang.RemoveAt(i);
-                Console.WriteLine("Barang berhasil dihapus. ");
+                Console.WriteLine("Barang berhasil dihapus.");
             } else
             {
-                Console.WriteLine("Hapus barang dibatalkan. ");
+                Console.WriteLine("Hapus barang dibatalkan.");
             }
 
             ditemukan = true;
             break;
         }
+    }
 
-        if(ditemukan == false)
-        {
-            Console.WriteLine("Barang tidak ditemukan.");
-        }
+    if( ditemukan == false)
+    {
+        Console.WriteLine("Kode barang tidak ditemukan."); 
     }
 }
 
@@ -141,17 +138,17 @@ void cariproduk(List<Barang> daftarBarang)
     Console.WriteLine();
     Console.WriteLine("===== CARI BARANG =====");
 
-    Console.Write("Masukkan kode atau nama barang: ");
-    string katakunci = Console.ReadLine() ?? "";
+    Console.Write("Masukkan kode atau nama barang yg ingin dicari: ");
+    string katakunci = Console.ReadLine()?? "";
 
     bool ditemukan = false;
 
-    foreach (Barang barang in daftarbarang)
+    foreach(Barang barang in daftarbarang)
     {
         bool kodesesuai = barang.Kode.ToLower().Contains(katakunci.ToLower());
-        bool namasesuai = barang.Nama.ToLower().Contains(katakunci.ToLower());
+        bool namasesuai = barang.Kode.ToLower().Contains(katakunci.ToLower());
 
-        if( kodesesuai || namasesuai)
+        if(kodesesuai || namasesuai)
         {
             Console.WriteLine(
                 barang.Kode + " | " + barang.Nama + " | " + barang.Harga + " | " + barang.Stock
@@ -159,10 +156,9 @@ void cariproduk(List<Barang> daftarBarang)
             ditemukan = true;
         }
     }
-
     if(ditemukan == false)
     {
-        Console.WriteLine("Barang tidak ditemukan. ");
+        Console.WriteLine("Barang tidak ditemukan.");
     }
 }
 
