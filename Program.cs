@@ -1,70 +1,59 @@
-﻿Console.WriteLine("===== INPUT UMUT =====");
+﻿Barang barang = new Barang();
 
-try
-{
-    Console.Write("Masukkan umur:");
-    int umur = Convert.ToInt32(Console.ReadLine());
+Console.WriteLine("===== TAMBAH BARANG =====");
 
-    Console.WriteLine($"Umur kamu: {umur}");
-} catch
-{
-    Console.WriteLine("input harus berupa angka.");
-}
-
-Console.WriteLine("========================================");
-Barang barang = new Barang();
-
-Console.Write("Masukkan kode barang:");
+Console.Write("kode     :");
 barang.Kode = Console.ReadLine() ?? "";
 
-Console.Write("Mauskkan nama barang:");
-barang.Nama = Console.ReadLine() ?? "";
-
-try {
-    Console.Write("Masukkan harga barang:");
-    barang.Harga = Convert.ToInt32(Console.ReadLine());
-
-    Console.Write("Masukkan stock barang:");
-    barang.Stock = Convert.ToInt32(Console.ReadLine());
-} catch
+if( barang.Kode == "")
 {
-    Console.WriteLine("Harga dan stock harus berupa angka.");
+    Console.WriteLine("Kode tidak boleh kosong.");
 }
-
-Console.WriteLine($"Kode    :{barang.Kode}");
-Console.WriteLine($"Nama    :{barang.Nama}");
-Console.WriteLine($"Harga   :{barang.Harga}");
-Console.WriteLine($"Stock   :{barang.Stock}");
-
-Console.WriteLine("========================================");
-
-Console.WriteLine("===== DATA BARANG =====");
-try
+else
 {
-    Console.Write("Masukkan Harga barang:");
-    int harga2 = Convert.ToInt32(Console.ReadLine());
+    Console.Write("Nama     :");
+    barang.Nama = Console.ReadLine() ?? "";
 
-    if( harga2 < 0)
+    if(barang.Nama == "")
     {
-        Console.WriteLine("Harga tidak boleh negatif");
-    } else
+        Console.WriteLine("Nama tidak boleh kosong.");
+    }else
     {
-        Console.Write("Masukkan Stock barang:");
-        int stock2 = Convert.ToInt32(Console.ReadLine());
-
-        if( stock2 < 0)
+        Console.Write("Harga     :");
+        if(int.TryParse(Console.ReadLine(), out int harga))
         {
-            Console.WriteLine("Harga tidak boleh negatif");
+            if( harga < 0)
+            {
+                Console.WriteLine("Harga tidak boleh negatif.");
+            } else
+            {
+                barang.Harga = harga;
+                Console.Write("Stock     :");
+                if(int.TryParse(Console.ReadLine(),out int stock))
+                {
+                    if(stock < 0)
+                    {
+                      Console.WriteLine("Stock tidak boleh negatif.");  
+                    } else
+                    {
+                        barang.Stock = stock;
+                        Console.WriteLine();
+                        Console.WriteLine("===== DATA BARANG =====");
+                        Console.WriteLine("Kode  : " + barang.Kode);
+                        Console.WriteLine("Nama  : " + barang.Nama);
+                        Console.WriteLine("Harga : " + barang.Harga);
+                        Console.WriteLine("Stock : " + barang.Stock);                        
+                    }
+                } else
+                {
+                    Console.WriteLine("Stock harus berupa angka");
+                }
+            }
         } else
         {
-            Console.WriteLine("===== DATA BERHASIL =====");
-            Console.WriteLine($"Harga: {harga2}");
-            Console.WriteLine($"Stock: {stock2}");
+            Console.WriteLine("Harga harus berupa angka");
         }
     }
-} catch (FormatException)
-{
-    Console.WriteLine("Harga dan stock harus berupa angka");
 }
 
 class Barang
@@ -74,4 +63,3 @@ class Barang
     public int Harga {get; set;}
     public int Stock {get; set;}
 }
-
