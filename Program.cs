@@ -1,68 +1,58 @@
-﻿class Barang
+﻿using System.Linq;
+
+List<Barang> daftarbarang = new List<Barang>
 {
-    public string Kode {get; private set;}
-    public string Nama {get; private set;}
+    new Barang {Kode = "BRG001", Nama = "Buku", Harga = 8500},
+    new Barang {Kode = "BRG002", Nama = "Pulpen", Harga = 5000},
+    new Barang {Kode = "BRG003", Nama = "Tipe-X", Harga = 12000}
+};
 
-    private int harga;
-    private int stock;
-
-    public int Harga
-    {
-        get
-        {
-            return harga;
-        }
-        set
-        {
-            if(value >= 0)
-            {
-                harga = value;
-            }
-        }
-    }
-    public int Stock
-    {
-        get
-        {
-            return stock;
-        }
-        set
-        {
-            if(value >= 0)
-            {
-                stock = value;
-            }
-        }
-    }
-
-    public Barang(string kode, string nama, int harga, int stock)
-    {
-        Kode = kode;
-        Nama = nama;
-        Harga = harga;
-        Stock = stock;
-    }
-
-    public void TampilkanData()
-    {
-        Console.WriteLine($"Kode    :{Kode}");
-        Console.WriteLine($"Nama    :{Nama}");
-        Console.WriteLine($"Harga    :{Harga}");
-        Console.WriteLine($"Stock    :{Stock}");
-    }
+//FirstOrDefault
+Barang? barangdicari = daftarbarang.FirstOrDefault(b => b.Kode == "BRG002");
+if (barangdicari != null)
+{
+    Console.WriteLine(barangdicari.Nama);
+} else
+{
+    Console.WriteLine("Barang tidak ditemukan");
 }
 
-class program
+//Where
+var hasil = daftarbarang.Where(b => b.Harga > 5000);
+foreach(var barang in hasil)
 {
-    static void Main()
-    {
-        Barang barang = new Barang("BRG001", "Laptop", 750000, 10);
+    Console.WriteLine(barang.Nama);
+}
 
-        barang.TampilkanData();
+//Any
+Console.Write("Masukkan kode: ");
+string kodebaru = Console.ReadLine() ?? "";
+bool cekkode = daftarbarang.Any(b => b.Kode.ToLower() == kodebaru.ToLower());
+if (cekkode)
+{
+    Console.WriteLine("Kode sudah digunakan");
+} else
+{
+    Console.WriteLine("Kode belum digunakan");
+}
 
-        barang.Harga = 8000000;
+//OrderBy
+var barangberurut = daftarbarang.OrderBy(b => b.Harga);
+foreach (var barang in barangberurut)
+{
+    Console.WriteLine(barang.Nama + " - " + barang.Harga);
+}
 
-        Console.WriteLine("Setelah mencoba mengubah harga:");
-        barang.TampilkanData();
-    }
+//OrderByDescending
+var barangberbalik = daftarbarang.OrderByDescending(b => b.Harga);
+foreach (var barang in barangberbalik)
+{
+    Console.WriteLine(barang.Nama + " - " + barang.Harga);
+}
+
+class Barang
+{
+    public string Kode {get; set;} = "";
+    public string Nama {get; set;} = "";
+    public int Harga {get; set;}
 }
