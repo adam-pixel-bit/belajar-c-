@@ -1,68 +1,29 @@
-﻿class Barang
+﻿List<Barang> daftarbarang = new List<Barang>();
+
+Barang laptop = new Barang();
+laptop.Nama = "laptop";
+laptop.Harga = 15000000;
+daftarbarang.Add(laptop);
+
+Barang mouse = new Barang();
+mouse.Nama = "mouse";
+mouse.Harga = 200000;
+daftarbarang.Add(mouse);
+
+Barang keyboard = new Barang();
+keyboard.Nama = "keyboard";
+keyboard.Harga = 50000;
+daftarbarang.Add(keyboard);
+
+foreach(Barang barang in daftarbarang)
 {
-    public string Kode {get; private set;}
-    public string Nama {get; private set;}
-
-    private int harga;
-    private int stock;
-
-    public int Harga
-    {
-        get
-        {
-            return harga;
-        }
-        set
-        {
-            if(value >= 0)
-            {
-                harga = value;
-            }
-        }
-    }
-    public int Stock
-    {
-        get
-        {
-            return stock;
-        }
-        set
-        {
-            if(value >= 0)
-            {
-                stock = value;
-            }
-        }
-    }
-
-    public Barang(string kode, string nama, int harga, int stock)
-    {
-        Kode = kode;
-        Nama = nama;
-        Harga = harga;
-        Stock = stock;
-    }
-
-    public void TampilkanData()
-    {
-        Console.WriteLine($"Kode    :{Kode}");
-        Console.WriteLine($"Nama    :{Nama}");
-        Console.WriteLine($"Harga    :{Harga}");
-        Console.WriteLine($"Stock    :{Stock}");
-    }
+    Console.WriteLine("===============");
+    Console.WriteLine(barang.Nama);
+    Console.WriteLine(barang.Harga);
 }
 
-class program
+class Barang
 {
-    static void Main()
-    {
-        Barang barang = new Barang("BRG001", "Laptop", 750000, 10);
-
-        barang.TampilkanData();
-
-        barang.Harga = 8000000;
-
-        Console.WriteLine("Setelah mencoba mengubah harga:");
-        barang.TampilkanData();
-    }
+    public string Nama = "";
+    public int Harga;
 }
