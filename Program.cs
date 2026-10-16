@@ -1,29 +1,33 @@
-﻿List<Barang> daftarbarang = new List<Barang>();
-
-Barang laptop = new Barang();
-laptop.Nama = "laptop";
-laptop.Harga = 15000000;
-daftarbarang.Add(laptop);
-
-Barang mouse = new Barang();
-mouse.Nama = "mouse";
-mouse.Harga = 200000;
-daftarbarang.Add(mouse);
-
-Barang keyboard = new Barang();
-keyboard.Nama = "keyboard";
-keyboard.Harga = 50000;
-daftarbarang.Add(keyboard);
-
-foreach(Barang barang in daftarbarang)
+﻿class Barang
 {
-    Console.WriteLine("===============");
-    Console.WriteLine(barang.Nama);
-    Console.WriteLine(barang.Harga);
+    public string Kode {get; set;} = "";
+    public string Nama {get; set;} = "";
+    public int Harga {get; set;}
+    public int Stock {get; set;}
 }
 
-class Barang
+class program
 {
-    public string Nama = "";
-    public int Harga;
+    static bool HargaValid(int harga)
+    {
+        return harga >= 0;
+    }
+
+    static bool StockValid(int stock)
+    {
+        return stock >= 0;
+    }
+    static void TambahBarang(List<Barang> daftarbarang)
+    {
+        Barang barang = new Barang();
+
+        Console.Write("Masukkan kode barang:");
+        barang.Kode = Console.ReadLine() ?? "";
+
+        if (string.IsNullOrWhiteSpace(barang.Kode))
+        {
+            Console.WriteLine("Kode barang tidak boleh kosong.");
+            return;
+        }
+    }
 }
