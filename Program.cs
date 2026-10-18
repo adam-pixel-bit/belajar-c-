@@ -1,33 +1,43 @@
-﻿class Barang
+﻿using Microsoft.Data.SqlClient;
+
+class Program
 {
-    public string Kode {get; set;} = "";
-    public string Nama {get; set;} = "";
-    public int Harga {get; set;}
-    public int Stock {get; set;}
-}
-
-class program
-{
-    static bool HargaValid(int harga)
+    static void Main()
     {
-        return harga >= 0;
-    }
+        string connectionString =
+            "Server=localhost,8000;" +
+            "Database=LksCrudDb;" +
+            "User Id=sa;" +
+            "Password=ADAM250170!;" +
+            "TrustServerCertificate=True;";
 
-    static bool StockValid(int stock)
-    {
-        return stock >= 0;
-    }
-    static void TambahBarang(List<Barang> daftarbarang)
-    {
-        Barang barang = new Barang();
-
-        Console.Write("Masukkan kode barang:");
-        barang.Kode = Console.ReadLine() ?? "";
-
-        if (string.IsNullOrWhiteSpace(barang.Kode))
+        try
         {
-            Console.WriteLine("Kode barang tidak boleh kosong.");
-            return;
+            using SqlConnection koneksi = new SqlConnection(connectionString);
+            koneksi.Open();
+            string query = "SELECT Id, Kode, Nama, Harga, Stock FROM Barang";
+            using SqlCommand perintah = new SqlCommand(query, koneksi);
+            using SqlDataReader pembaca = perintah.ExecuteReader();
+
+            Console.WriteLine("===== DAFTAR BARANG =====");
+
+            while (pembaca.Read())
+            {
+                int id = pembaca.GetInt32(0);
+                string kode = pembaca.GetString(1);
+                string nama = pembaca.GetString(2);
+                int harga = pembaca.GetInt32(3);
+                int stock = pembaca.GetInt32(4);
+
+                Console.WriteLine(
+                    $"ID: {id} | Kode: {kode} | Nama: {nama} | " +
+                    $"Harga: {harga} | Stock: {stock}");
+            }
+        }
+        catch (Exception error)
+        {
+            Console.WriteLine("Gagal mengambil data.");
+            Console.WriteLine(error.Message);
         }
     }
 }

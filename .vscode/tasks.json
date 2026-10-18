@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build as",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"/Users/user/Documents/Belajar/BELAJAR C#/BelajarCSharp/as/as.sqlproj"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the as SQL project"
+		}
+	]
+}
