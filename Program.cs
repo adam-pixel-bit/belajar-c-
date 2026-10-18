@@ -30,7 +30,7 @@ class Program
                 int stock = pembaca.GetInt32(4);
 
                 Console.WriteLine(
-                    $"ID: {id} | Kode: {kode} | Nama: {nama} | " +
+                    $"IDas: {id} | Kode: {kode} | Nama: {nama} | " +
                     $"Harga: {harga} | Stock: {stock}");
             }
         }
