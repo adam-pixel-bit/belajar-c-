@@ -13,25 +13,21 @@ class Program
 
         try
         {
-            using SqlConnection koneksi = new SqlConnection(connectionString);
-            koneksi.Open();
-            string query = "SELECT Id, Kode, Nama, Harga, Stock FROM Barang";
-            using SqlCommand perintah = new SqlCommand(query, koneksi);
+            using SqlConnection koneksidatbase = new SqlConnection(connectionString);
+            koneksidatbase.Open();
+            string query = "SELECT Kode, Nama, Harga, Stock FROM Barang";
+            using SqlCommand perintah = new SqlCommand(query, koneksidatbase);
             using SqlDataReader pembaca = perintah.ExecuteReader();
 
             Console.WriteLine("===== DAFTAR BARANG =====");
 
             while (pembaca.Read())
             {
-                int id = pembaca.GetInt32(0);
-                string kode = pembaca.GetString(1);
-                string nama = pembaca.GetString(2);
-                int harga = pembaca.GetInt32(3);
-                int stock = pembaca.GetInt32(4);
-
-                Console.WriteLine(
-                    $"ID: {id} | Kode: {kode} | Nama: {nama} | " +
-                    $"Harga: {harga} | Stock: {stock}");
+                string kode = pembaca.GetString(0);
+                string nama = pembaca.GetString(1);
+                int harga = pembaca.GetInt32(2);
+                int stock = pembaca.GetInt32(3);
+                Console.WriteLine($"Kode:{kode} | Nama:{nama} | Harga:{harga} | Stock:{stock} | ");
             }
         }
         catch (Exception error)

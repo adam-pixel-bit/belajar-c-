@@ -1,3 +1,4 @@
 USE LksCrudDb;
-select * from barang ;
+
+SELECT * FROM barang;
 GO
