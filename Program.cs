@@ -5,45 +5,46 @@ class Program
 {
     static void Main()
     {
-        Console.Write("Masukkan kode barang yang ingin di hapus: ");
-        string Kode = Console.ReadLine().ToUpper() ?? "";
-        if (string.IsNullOrWhiteSpace(Kode))
+        Console.Write("Masukkan kode atau nama barang yang ingin dicari: ");
+        string pencarian = Console.ReadLine().ToUpper() ?? "";
+        if (string.IsNullOrWhiteSpace(pencarian))
         {
-            Console.WriteLine("Kode wajib di isi.");
+            Console.WriteLine("Pencarian tidak boleh kosong.");
             return;
         }
 
-        Console.Write("Yakin ingin menghapus barang ini? (y/n): ");
-        string Konfirmasi = Console.ReadLine().ToLower() ?? "";
+        string connectionString = "Server=localhost,8000;" + "Database=LksCrudDb;" + "User Id=sa;" + "password=ADAM250170!;" + "TrustServerCertificate=True;";
+        string query = @"SELECT Kode, Nama, Harga, Stock FROM Barang WHERE Kode LIKE @pencarian or Nama LIKE @pencarian ORDER BY Nama;";
 
-        if(Konfirmasi != "y")
-        {
-            Console.WriteLine("Penghapus dibatalkan.");
-            return;
-        }
-
-        string connectionString = "Server=localhost,8000;" + "Database=LksCrudDb;" + "User Id=sa;" + "Password=ADAM250170!;" + "TrustServerCertificate=True;";
-        string query = @"DELETE FROM Barang WHERE Kode = @Kode";
-        
         try
         {
             using SqlConnection koneksi = new SqlConnection(connectionString);
             koneksi.Open();
             using SqlCommand perintah = new SqlCommand(query, koneksi);
 
-            perintah.Parameters.Add("@Kode", SqlDbType.NVarChar, 20).Value = Kode;
+            perintah.Parameters.Add("@Pencarian", SqlDbType.NVarChar, 100).Value = "%" + pencarian + "%";
 
-            int JumlahBaris = perintah.ExecuteNonQuery();
-            if (JumlahBaris == 0)
+            using SqlDataReader pembaca = perintah.ExecuteReader();
+
+            bool ditemukan = false;
+
+            Console.WriteLine("===== HASIL PENCARIAN =====");
+            while (pembaca.Read())
+            {
+                ditemukan = true;
+                string kode = pembaca.GetString(0);
+                string nama = pembaca.GetString(1);
+                int harga = pembaca.GetInt32(2);
+                int stock = pembaca.GetInt32(3);
+                Console.WriteLine($"KODE: {kode} | NAMA: {nama} | HARGA: {harga} | STOCK: {stock} | ");
+            }
+            if (!ditemukan)
             {
                 Console.WriteLine("Data barang tidak ditemukan.");
-            } else
-            {
-                Console.WriteLine("Data barang berhasil dihapus");
             }
         } catch (Exception error)
         {
-            Console.WriteLine("Gagal menghapus data.");
+            Console.WriteLine("Gagal menemukan data.");
             Console.WriteLine(error.Message);
         }
     }
